@@ -1,4 +1,3 @@
-
 @extends('admin.layouts.app')
 
 @section('title', 'Dashboard')
@@ -51,10 +50,19 @@
             {{ $totalDestinations }}
         </h2>
 
-        <a href="{{ route('destinations.index') }}"
-           class="mt-4 inline-block text-sm font-medium text-green-600 hover:underline">
-            View Destinations →
-        </a>
+        <div class="mt-4 flex flex-wrap gap-3">
+
+            <a href="{{ route('destinations.index') }}"
+               class="text-sm font-medium text-green-600 hover:underline">
+                View Destinations →
+            </a>
+
+            <a href="{{ route('admin.destinations.index') }}"
+               class="text-sm font-medium text-blue-600 hover:underline">
+                Manage Destinations →
+            </a>
+
+        </div>
 
     </div>
 
@@ -81,9 +89,18 @@
 <!-- Recent Destinations -->
 <div class="mt-10 rounded-xl bg-white p-6 shadow-sm">
 
-    <h2 class="text-xl font-bold text-gray-800">
-        Recent Destinations
-    </h2>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+
+        <h2 class="text-xl font-bold text-gray-800">
+            Recent Destinations
+        </h2>
+
+        <a href="{{ route('admin.destinations.index') }}"
+           class="rounded-lg bg-blue-700 px-4 py-2 text-sm font-medium text-white hover:bg-blue-800">
+            + Add Destination
+        </a>
+
+    </div>
 
     <div class="mt-6 overflow-x-auto">
 
@@ -120,7 +137,8 @@
                 @empty
 
                     <tr>
-                        <td colspan="3" class="py-8 text-center text-gray-500">
+                        <td colspan="3"
+                            class="py-8 text-center text-gray-500">
                             No destinations added yet.
                         </td>
                     </tr>
