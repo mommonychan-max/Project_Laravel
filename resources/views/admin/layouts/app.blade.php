@@ -30,18 +30,30 @@
 
             <nav class="space-y-2 px-4 py-6">
 
-                <a href="{{ route('admin.dashboard') }}"
-                   class="block rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium">
-                    Dashboard
-                </a>
+                {{-- Dashboard --}}
+<a href="{{ route('admin.dashboard') }}"
+   class="block rounded-xl px-5 py-4 font-medium transition
+   {{ request()->routeIs('admin.dashboard')
+        ? 'bg-blue-600 text-white'
+        : 'text-gray-300 hover:bg-gray-800 hover:text-white' }}">
+    Dashboard
+</a>
 
-                <a href="{{ route('admin.provinces.index') }}"
-   class="block rounded-lg px-4 py-3 text-slate-700 hover:bg-slate-100">
+{{-- Provinces --}}
+<a href="{{ route('admin.provinces.index') }}"
+   class="block rounded-xl px-5 py-4 font-medium transition
+   {{ request()->routeIs('admin.provinces.*')
+        ? 'bg-blue-600 text-white'
+        : 'text-gray-300 hover:bg-gray-800 hover:text-white' }}">
     Provinces
 </a>
 
-                <a href="{{ route('admin.destinations.index') }}"
-   class="block rounded-lg px-4 py-3 text-slate-700 hover:bg-slate-100">
+{{-- Destinations --}}
+<a href="{{ route('admin.destinations.index') }}"
+   class="block rounded-xl px-5 py-4 font-medium transition
+   {{ request()->routeIs('admin.destinations.*')
+        ? 'bg-blue-600 text-white'
+        : 'text-gray-300 hover:bg-gray-800 hover:text-white' }}">
     Destinations
 </a>
                 <a href="{{ route('home') }}"

@@ -42,66 +42,43 @@
 
             <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
 
-                @foreach($provinces as $province)
+                
+@foreach($provinces as $province)
 
-                    @php
-                        $fallbackImage = 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80';
-                        $cleanPath = $province->image
-                            ? ltrim(preg_replace('#^(storage/|public/)#i', '', str_replace('\\', '/', $province->image)), '/')
-                            : null;
+    <a href="{{ route('provinces.show', $province) }}"
+       class="block overflow-hidden rounded-2xl bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
 
-                        if ($cleanPath && str_starts_with($cleanPath, 'Provinces/')) {
-                            $cleanPath = 'provinces/' . substr($cleanPath, strlen('Provinces/'));
-                        }
+        {{-- Province Image --}}
+        <img src="{{ asset('storage/' . $province->image) }}"
+             alt="{{ $province->name }}"
+             class="h-64 w-full object-cover">
 
-                        $imageUrl = !$cleanPath
-                            ? $fallbackImage
-                            : (str_starts_with($cleanPath, 'http')
-                                ? $cleanPath
-                                : asset('storage/' . $cleanPath));
-                    @endphp
+        {{-- Province Information --}}
+        <div class="p-6">
 
-                    <a href="{{ route('provinces.show', $province->id) }}"
-                       class="group overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+            <p class="text-sm text-orange-500">
+                Cambodia
+            </p>
 
-                        <!-- Province Image -->
-                        <div class="h-56 overflow-hidden bg-gray-200">
-                            <img
-                                src="{{ $imageUrl }}"
-                                alt="{{ $province->name }}"
-                                onerror="this.onerror=null;this.src='{{ $fallbackImage }}';"
-                                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                            >
-                        </div>
+            <h2 class="mt-2 text-xl font-bold text-gray-900">
+                {{ $province->name }}
+            </h2>
 
-                        <!-- Province Information -->
-                        <div class="p-6">
+            <p class="mt-3 text-gray-600">
+                Explore tourist attractions and destinations in
+                {{ $province->name }}, Cambodia.
+            </p>
 
-                            <h3 class="text-xl font-bold text-gray-800 group-hover:text-blue-600">
-                                {{ $province->name }}
-                            </h3>
+            <span class="mt-5 inline-block font-medium text-blue-600">
+                Explore Province →
+            </span>
 
-                            <p class="mt-3 line-clamp-3 text-sm leading-6 text-gray-600">
-                                {{ $province->description ?? 'Explore the beautiful destinations and attractions of this province.' }}
-                            </p>
+        </div>
 
-                            <div class="mt-5 flex items-center justify-between">
+    </a>
 
-                                <span class="text-sm text-gray-500">
-                                    {{ $province->destinations_count ?? 0 }} Destinations
-                                </span>
+@endforeach
 
-                                <span class="font-medium text-blue-600">
-                                    Explore →
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </a>
-
-                @endforeach
 
             </div>
 

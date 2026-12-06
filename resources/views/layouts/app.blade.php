@@ -35,25 +35,24 @@
             <div class="hidden items-center gap-8 md:flex">
 
                 <a href="{{ route('home') }}"
-                   class="font-medium text-slate-700 hover:text-blue-700">
-                    Home
-                </a>
+   class="{{ request()->routeIs('home') ? 'text-blue-600 font-semibold' : 'text-gray-700' }}">
+    Home
+</a>
 
-                <a href="{{ route('provinces.index') }}"
-                   class="font-medium text-slate-700 hover:text-blue-700">
-                    Provinces
-                </a>
+<a href="{{ route('provinces.index') }}"
+   class="{{ request()->routeIs('provinces.*') ? 'text-blue-600 font-semibold' : 'text-gray-700' }}">
+    Provinces
+</a>
 
-                <a href="{{ route('destinations.index') }}"
-                   class="font-medium text-slate-700 hover:text-blue-700">
-                    Destinations
-                </a>
+<a href="{{ route('destinations.index') }}"
+   class="{{ request()->routeIs('destinations.*') ? 'text-blue-600 font-semibold' : 'text-gray-700' }}">
+    Destinations
+</a>
 
                 <a href="{{ route('about') }}"
-                   class="font-medium text-slate-700 hover:text-blue-700">
-                    About
-                </a>
-
+   class="{{ request()->routeIs('about') ? 'text-blue-600 font-semibold' : 'text-gray-700' }}">
+    About
+</a>
                 <!-- Guest Mode: Login and Register -->
                 @guest
                     <a href="{{ route('login') }}"

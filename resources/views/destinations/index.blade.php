@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Destinations | Cambodia Tourism')
@@ -37,8 +38,12 @@
 
         @forelse($destinations as $destination)
 
-            <div class="overflow-hidden rounded-2xl border border-slate-100
-                        bg-white shadow-sm transition hover:shadow-lg">
+            <a
+                href="{{ route('destinations.detail', $destination->slug) }}"
+                class="block overflow-hidden rounded-2xl border border-slate-100
+                       bg-white shadow-sm transition duration-300
+                       hover:-translate-y-1 hover:shadow-lg"
+            >
 
                 @if($destination->image)
 
@@ -72,16 +77,16 @@
                         {{ $destination->description }}
                     </p>
 
-                    <a
-                        href="{{ route('destinations.detail', $destination->slug) }}"
+                    <span
                         class="mt-5 inline-block font-semibold text-blue-700
                                hover:text-blue-900"
                     >
                         Explore Destination →
-                    </a>
+                    </span>
 
                 </div>
-            </div>
+
+            </a>
 
         @empty
 

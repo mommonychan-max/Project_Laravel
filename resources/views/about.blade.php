@@ -35,7 +35,7 @@
         <div>
 
             <img
-                src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85"
+                src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Satellite_image_of_Cambodia_in_January_2002.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
                 alt="Cambodian temple"
                 class="h-80 w-full rounded-2xl object-cover shadow-md"
             >
@@ -107,7 +107,7 @@
             <!-- Provinces -->
             <div class="rounded-2xl bg-white p-6 shadow-sm">
 
-                <div class="text-4xl">📍</div>
+                <div class="text-4xl"></div>
 
                 <h3 class="mt-4 text-xl font-bold text-slate-900">
                     Provinces
@@ -131,7 +131,7 @@
             <!-- Destinations -->
             <div class="rounded-2xl bg-white p-6 shadow-sm">
 
-                <div class="text-4xl">🏞️</div>
+                <div class="text-4xl"></div>
 
                 <h3 class="mt-4 text-xl font-bold text-slate-900">
                     Destinations
@@ -155,7 +155,7 @@
             <!-- Maps -->
             <div class="rounded-2xl bg-white p-6 shadow-sm">
 
-                <div class="text-4xl">🗺️</div>
+                <div class="text-4xl"></div>
 
                 <h3 class="mt-4 text-xl font-bold text-slate-900">
                     Location & Maps

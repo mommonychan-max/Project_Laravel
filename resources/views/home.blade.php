@@ -113,74 +113,77 @@
 
     </div>
 
-    <!-- Province Cards -->
-    <div id="provinceCardsGrid" class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    
+<!-- Province Cards -->
+<div id="provinceCardsGrid" class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
 
-        @forelse($provinces as $province)
+    @forelse($provinces as $province)
 
-            <div
-                class="province-card overflow-hidden rounded-2xl bg-white shadow-sm
-                       transition hover:-translate-y-1 hover:shadow-lg"
-                data-name="{{ strtolower($province->name) }}"
-                data-description="{{ strtolower($province->description ?? '') }}"
-            >
+        <a
+            href="{{ route('provinces.show', $province->id) }}"
+            class="province-card block overflow-hidden rounded-2xl bg-white shadow-sm
+                   transition hover:-translate-y-1 hover:shadow-lg"
+            data-name="{{ strtolower($province->name) }}"
+            data-description="{{ strtolower($province->description ?? '') }}"
+        >
 
-                @if($province->image)
+            @if($province->image)
 
-                    <img
-                        src="{{ str_starts_with($province->image, 'http')
-                            ? $province->image
-                            : asset('storage/' . $province->image) }}"
-                        alt="{{ $province->name }}"
-                        class="h-52 w-full object-cover"
-                    >
+                <img
+                    src="{{ str_starts_with($province->image, 'http')
+                        ? $province->image
+                        : asset('storage/' . $province->image) }}"
+                    alt="{{ $province->name }}"
+                    class="h-52 w-full object-cover"
+                >
 
-                @else
+            @else
 
-                    <img
-                        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80"
-                        alt="Cambodia landscape"
-                        class="h-52 w-full object-cover"
-                    >
+                <img
+                    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80"
+                    alt="Cambodia landscape"
+                    class="h-52 w-full object-cover"
+                >
 
-                @endif
+            @endif
 
-                <div class="p-5">
+            <div class="p-5">
 
-                    <p class="text-sm text-orange-500">
-                        Cambodia
-                    </p>
-
-                    <h3 class="mt-2 text-xl font-bold text-slate-900">
-                        {{ $province->name }}
-                    </h3>
-
-                    <p class="mt-2 text-sm text-slate-500">
-                        {{ $province->description }}
-                    </p>
-
-                    <a
-                        href="{{ route('provinces.show', $province->id) }}"
-                        class="mt-4 inline-block font-semibold text-blue-700
-                               hover:text-blue-900"
-                    >
-                        Explore Province →
-                    </a>
-                </div>
-
-            </div>
-
-        @empty
-
-            <div class="col-span-full rounded-xl bg-blue-50 p-8 text-center">
-                <p class="text-slate-600">
-                    No provinces found. Please add province data to the database.
+                <p class="text-sm text-orange-500">
+                    Cambodia
                 </p>
+
+                <h3 class="mt-2 text-xl font-bold text-slate-900">
+                    {{ $province->name }}
+                </h3>
+
+                <p class="mt-2 text-sm text-slate-500">
+                    {{ $province->description }}
+                </p>
+
+                <span
+                    class="mt-4 inline-block font-semibold text-blue-700
+                           hover:text-blue-900"
+                >
+                    Explore Province →
+                </span>
+
             </div>
 
-        @endforelse
+        </a>
 
-    </div>
+    @empty
+
+        <div class="col-span-full rounded-xl bg-blue-50 p-8 text-center">
+            <p class="text-slate-600">
+                No provinces found. Please add province data to the database.
+            </p>
+        </div>
+
+    @endforelse
+
+</div>
+
 
     <!-- No Search Results Message -->
     <div id="noProvinceResults" class="mt-10 hidden rounded-xl bg-blue-50 p-8 text-center">
