@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,8 +17,18 @@
 
             <!-- Logo -->
             <a href="{{ route('home') }}"
-               class="text-2xl font-bold text-blue-700">
-                Cambodia<span class="text-orange-500">Tourism</span>
+               class="flex items-center gap-3 text-2xl font-bold text-blue-700">
+
+                <!-- Angkor Wat Logo -->
+                <img src="https://cdn-icons-png.flaticon.com/128/1/1843.png"
+                     alt="Angkor Wat Logo"
+                     class="h-10 w-10 object-contain">
+
+                <!-- Website Name -->
+                <span>
+                    Cambodia<span class="text-orange-500">Tourism</span>
+                </span>
+
             </a>
 
             <!-- Navigation Links -->
@@ -109,7 +118,13 @@
     <footer class="mt-16 bg-slate-900 py-8 text-white">
         <div class="mx-auto max-w-7xl px-6 text-center">
 
-            <h2 class="text-xl font-bold">
+            <h2 class="flex items-center justify-center gap-2 text-xl font-bold">
+
+                <!-- Footer Logo -->
+                <img src="https://cdn-icons-png.flaticon.com/128/1/1843.png"
+                     alt="Angkor Wat Logo"
+                     class="h-8 w-8 object-contain">
+
                 Cambodia Tourism
             </h2>
 

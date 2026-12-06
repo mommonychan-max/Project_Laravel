@@ -7,18 +7,23 @@
 <div class="min-h-screen bg-gray-50">
 
     <!-- Page Header -->
-    <section class="bg-blue-600 py-16 text-white">
-        <div class="mx-auto max-w-7xl px-6 text-center">
-            <h1 class="text-4xl font-bold">
-                Explore Cambodia's Provinces
-            </h1>
+    <section class="bg-blue-950 py-16 text-center text-white">
+    <div class="mx-auto max-w-7xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-orange-400">
+           Explore Cambodia's Provinces
+        </p>
 
-            <p class="mt-4 text-lg text-blue-100">
-                Discover beautiful places and unique experiences
+        <h1 class="mt-3 text-4xl font-bold">
+            Discover beautiful places and unique experiences
                 across Cambodia.
-            </p>
-        </div>
-    </section>
+        </h1>
+
+        <p class="mx-auto mt-4 max-w-2xl text-blue-100">
+            Discover temples, beaches, mountains, and beautiful places
+            throughout Cambodia.
+        </p>
+    </div>
+</section>
 
     <!-- Provinces Section -->
     <section class="mx-auto max-w-7xl px-6 py-16">

@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use App\Models\Province;
-use Illuminate\Support\Str;
 
 class ProvinceSeeder extends Seeder
 {
@@ -39,6 +38,7 @@ class ProvinceSeeder extends Seeder
         ];
 
         foreach ($provinces as $name) {
+
             $description = 'Explore tourist attractions and destinations in '
                 . $name . ', Cambodia.';
 
@@ -60,9 +60,8 @@ class ProvinceSeeder extends Seeder
             }
 
             Province::updateOrCreate(
-                ['slug' => Str::slug($name)],
+                ['name' => $name],
                 [
-                    'name' => $name,
                     'description' => $description,
                     'image' => $image,
                 ]
