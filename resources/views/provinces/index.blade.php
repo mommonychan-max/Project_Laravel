@@ -8,22 +8,22 @@
 
     <!-- Page Header -->
     <section class="bg-blue-950 py-16 text-center text-white">
-    <div class="mx-auto max-w-7xl px-6">
-        <p class="text-sm font-semibold uppercase tracking-wider text-orange-400">
-           Explore Cambodia's Provinces
-        </p>
+        <div class="mx-auto max-w-7xl px-6">
+            <p class="text-sm font-semibold uppercase tracking-wider text-orange-400">
+                Explore Cambodia's Provinces
+            </p>
 
-        <h1 class="mt-3 text-4xl font-bold">
-            Discover beautiful places and unique experiences
+            <h1 class="mt-3 text-4xl font-bold">
+                Discover beautiful places and unique experiences
                 across Cambodia.
-        </h1>
+            </h1>
 
-        <p class="mx-auto mt-4 max-w-2xl text-blue-100">
-            Discover temples, beaches, mountains, and beautiful places
-            throughout Cambodia.
-        </p>
-    </div>
-</section>
+            <p class="mx-auto mt-4 max-w-2xl text-blue-100">
+                Discover temples, beaches, mountains, and beautiful places
+                throughout Cambodia.
+            </p>
+        </div>
+    </section>
 
     <!-- Provinces Section -->
     <section class="mx-auto max-w-7xl px-6 py-16">
@@ -44,26 +44,35 @@
 
                 @foreach($provinces as $province)
 
+                    @php
+                        $fallbackImage = 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80';
+                        $cleanPath = $province->image
+                            ? ltrim(preg_replace('#^(storage/|public/)#i', '', str_replace('\\', '/', $province->image)), '/')
+                            : null;
+
+                        if ($cleanPath && str_starts_with($cleanPath, 'Provinces/')) {
+                            $cleanPath = 'provinces/' . substr($cleanPath, strlen('Provinces/'));
+                        }
+
+                        $imageUrl = !$cleanPath
+                            ? $fallbackImage
+                            : (str_starts_with($cleanPath, 'http')
+                                ? $cleanPath
+                                : asset('storage/' . $cleanPath));
+                    @endphp
+
                     <a href="{{ route('provinces.show', $province->id) }}"
                        class="group overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
 
-                        
-                       
-<!-- Province Image -->
-<div class="h-56 overflow-hidden bg-gray-200">
-
-    <img
-        src="{{ $province->image
-            ? (str_starts_with($province->image, 'http')
-                ? $province->image
-                : asset('storage/' . $province->image))
-            : 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80' }}"
-        alt="{{ $province->name }}"
-        class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-    >
-
-</div>
-
+                        <!-- Province Image -->
+                        <div class="h-56 overflow-hidden bg-gray-200">
+                            <img
+                                src="{{ $imageUrl }}"
+                                alt="{{ $province->name }}"
+                                onerror="this.onerror=null;this.src='{{ $fallbackImage }}';"
+                                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                            >
+                        </div>
 
                         <!-- Province Information -->
                         <div class="p-6">
