@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Province;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class ProvinceController extends Controller
 {
@@ -46,28 +47,53 @@ class ProvinceController extends Controller
         return view('admin.provinces.edit', compact('province'));
     }
 
-    public function update(Request $request, Province $province)
-    {
-        $validated = $request->validate([
-            'name' => [
-                'required',
-                'string',
-                'max:255',
-                'unique:provinces,name,' . $province->id,
-            ],
-            'description' => ['nullable', 'string'],
-        ]);
+    
+public function update(Request $request, Province $province)
+{
+    $validated = $request->validate([
+        'name' => [
+            'required',
+            'string',
+            'max:255',
+            'unique:provinces,name,' . $province->id,
+        ],
+        'description' => ['nullable', 'string'],
+        'image' => [
+            'nullable',
+            'image',
+            'mimes:jpg,jpeg,png,webp',
+            'max:2048',
+        ],
+    ]);
 
-        $province->update([
-            'name' => $validated['name'],
-            'slug' => Str::slug($validated['name']),
-            'description' => $validated['description'] ?? null,
-        ]);
+    // Update province information
+    $province->name = $validated['name'];
+    $province->slug = Str::slug($validated['name']);
+    $province->description = $validated['description'] ?? null;
 
-        return redirect()
-            ->route('admin.provinces.index')
-            ->with('success', 'Province updated successfully.');
+    // Upload new province photo if selected
+    if ($request->hasFile('image')) {
+
+        // Delete the previous uploaded photo
+        if (
+            $province->image &&
+            !str_starts_with($province->image, 'http')
+        ) {
+            Storage::disk('public')->delete($province->image);
+        }
+
+        // Save the new photo
+        $province->image = $request->file('image')
+            ->store('provinces', 'public');
     }
+
+    $province->save();
+
+    return redirect()
+        ->route('admin.provinces.index')
+        ->with('success', 'Province updated successfully.');
+}
+ 
 
     public function destroy(Province $province)
     {

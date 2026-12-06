@@ -10,7 +10,7 @@ class HomeController extends Controller
 {
     public function index(Request $request)
     {
-        // Get all provinces
+        // Get all provinces from the database
         $provinces = Province::orderBy('name')->get();
 
         // Get destinations and their province information
@@ -26,6 +26,7 @@ class HomeController extends Controller
         // Get destinations
         $destinations = $query->latest()->get();
 
+        // Return homepage with provinces and destinations
         return view('home', compact(
             'provinces',
             'destinations'

@@ -9,7 +9,7 @@
 
     <div class="absolute inset-0">
         <img
-            src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=2000&q=85"
+            src="https://whc.unesco.org/uploads/thumbs/site_0668_0067-1200-630-20151104115852-q70.webp"
             alt="Cambodia temple"
             class="h-full w-full object-cover opacity-40"
         >
@@ -101,20 +101,23 @@
 
                 @if($province->image)
 
-                    <img
-                        src="{{ $province->image }}"
-                        alt="{{ $province->name }}"
-                        class="h-52 w-full object-cover"
-                    >
+    <img
+        src="{{ str_starts_with($province->image, 'http')
+            ? $province->image
+            : asset('storage/' . $province->image) }}"
+        alt="{{ $province->name }}"
+        class="h-52 w-full object-cover"
+    >
 
-                @else
+@else
 
-                    <div class="flex h-52 w-full items-center justify-center
-                                bg-blue-100">
-                        <span class="text-5xl">📍</span>
-                    </div>
+    <img
+        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80"
+        alt="Cambodia landscape"
+        class="h-52 w-full object-cover"
+    >
 
-                @endif
+@endif
 
                 <div class="p-5">
 
@@ -131,13 +134,12 @@
                     </p>
 
                     <a
-                        href="#destinations"
-                        class="mt-4 inline-block font-semibold text-blue-700
-                               hover:text-blue-900"
-                    >
-                        Explore Province →
-                    </a>
-
+    href="{{ route('provinces.show', $province->id) }}"
+    class="mt-4 inline-block font-semibold text-blue-700
+           hover:text-blue-900"
+>
+    Explore Province →
+</a>
                 </div>
 
             </div>

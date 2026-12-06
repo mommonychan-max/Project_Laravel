@@ -47,28 +47,23 @@
                     <a href="{{ route('provinces.show', $province->id) }}"
                        class="group overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
 
-                        <!-- Province Image -->
-                        <div class="h-56 overflow-hidden bg-gray-200">
+                        
+                       
+<!-- Province Image -->
+<div class="h-56 overflow-hidden bg-gray-200">
 
-                            @if($province->image)
+    <img
+        src="{{ $province->image
+            ? (str_starts_with($province->image, 'http')
+                ? $province->image
+                : asset('storage/' . $province->image))
+            : 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80' }}"
+        alt="{{ $province->name }}"
+        class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+    >
 
-                                <img
-                                    src="{{ str_starts_with($province->image, 'http')
-                                        ? $province->image
-                                        : asset('storage/' . $province->image) }}"
-                                    alt="{{ $province->name }}"
-                                    class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                                >
+</div>
 
-                            @else
-
-                                <div class="flex h-full items-center justify-center text-gray-400">
-                                    No Image Available
-                                </div>
-
-                            @endif
-
-                        </div>
 
                         <!-- Province Information -->
                         <div class="p-6">
