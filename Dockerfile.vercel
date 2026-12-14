@@ -1,0 +1,35 @@
+
+FROM dunglas/frankenphp:1-php8.3
+
+RUN install-php-extensions \
+    pdo_sqlite \
+    pdo_mysql \
+    gd \
+    intl \
+    zip \
+    opcache \
+    mbstring \
+    bcmath
+
+WORKDIR /app
+
+COPY . .
+
+RUN composer install \
+    --no-dev \
+    --optimize-autoloader \
+    --no-interaction
+
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+    && apt-get install -y nodejs \
+    && npm ci \
+    && npm run build \
+    && rm -rf node_modules
+
+ENV APP_ENV=production
+ENV APP_DEBUG=false
+ENV SERVER_NAME=:8080
+
+EXPOSE 8080
+
+CMD ["frankenphp", "php-server", "--listen", ":8080", "--root", "/app/public"]
