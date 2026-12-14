@@ -1,6 +1,7 @@
 
 FROM dunglas/frankenphp:1-php8.3
 
+# Install PHP extensions
 RUN install-php-extensions \
     pdo_sqlite \
     pdo_mysql \
@@ -13,23 +14,41 @@ RUN install-php-extensions \
 
 WORKDIR /app
 
+# Install Composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+# Copy Laravel project
 COPY . .
 
+# Install Laravel dependencies
 RUN composer install \
     --no-dev \
     --optimize-autoloader \
     --no-interaction
 
+# Install Node.js 22 and build frontend
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+    && apt-get update \
     && apt-get install -y nodejs \
     && npm ci \
     && npm run build \
-    && rm -rf node_modules
+    && rm -rf node_modules \
+    && apt-get clean
+
+# Prepare Laravel
+RUN php artisan storage:link --force \
+    && mkdir -p storage/framework/cache \
+       storage/framework/sessions \
+       storage/framework/views \
+       storage/logs \
+       bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
 
 ENV APP_ENV=production
 ENV APP_DEBUG=false
-ENV SERVER_NAME=:8080
+ENV DB_CONNECTION=sqlite
+ENV DB_DATABASE=/app/database/database.sqlite
 
-EXPOSE 8080
+EXPOSE 80
 
-CMD ["frankenphp", "php-server", "--listen", ":8080", "--root", "/app/public"]
+CMD ["sh", "-c", "frankenphp php-server --listen 0.0.0.0:${PORT:-80} --root /app/public"]
